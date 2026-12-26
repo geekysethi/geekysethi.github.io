@@ -12,19 +12,19 @@ tags: [gaze estimation, large-scale learned encoders, DINOv2]
 - Predicting a person's gaze target requires **reasoning both about the person's appearance and the contents of the scene.**
 - Prior works have developed increasingly **complex, handcrafted pipelines** for gaze target estimation that carefully fuse features from separate scene encoders, head encoders, and auxiliary models for signals like depth and pose.
 
-![Figure 1: Examples of gaze estimation](/assets/images/gazelle/image1.png "Figure 1. The image is showing the various example of how gaze estimation look like")
+![Figure 1: Examples of gaze estimation](/assets/images/gazelle/image1.webp "Figure 1. The image is showing the various example of how gaze estimation look like"){: width="1457" height="416"}
 
 ## Motivation
 This paper is motivated by the idea that general-purpose visual features from a foundational model-based encoder can simplify the overall pipeline for this task.
 
 
-![Figure 2: Prior approaches comparison](/assets/images/gazelle/image2.png "Figure 2. Figure 1. Prior approaches for gaze target estimation carefully fuse features from a separate head encoders, the Gaze-LLE, uses a single feature representation from a frozen image encoder.")
+![Figure 2: Prior approaches comparison](/assets/images/gazelle/image2.webp "Figure 2. Figure 1. Prior approaches for gaze target estimation carefully fuse features from a separate head encoders, the Gaze-LLE, uses a single feature representation from a frozen image encoder."){: width="1072" height="838" loading="lazy"}
 ## Introduction
 - Gaze-LLE uses frozen features from the [DINOv2](https://arxiv.org/pdf/2304.07193) encoder.
 - The method employs a single feature representation for the scene and applies a person-specific positional prompt to decode gaze with a lightweight module.
 
 ## Model Architecture
-![Figure 3: Proposed Model Architecture](/assets/images/gazelle/image3.png "Figure 3. Proposed Model Architecture")
+![Figure 3: Proposed Model Architecture](/assets/images/gazelle/image3.webp "Figure 3. Proposed Model Architecture"){: width="2048" height="765" loading="lazy"}
 
 
 - The Gaze-LLE architecture consists of a frozen, large-scale general-purpose scene encoder and a learned Gaze Decoder module.
@@ -48,6 +48,7 @@ The scene feature map $S$ is then:
 
 
 $$\large(S = x_{\mathcal{F}} + \left( M \cdot p_{\text{head}} \right))$$
+
 ### Transformer Layers
 
 - After feature extraction and mask addition, a small learnable transformer module, $T$, is trained.
@@ -78,23 +79,23 @@ $$\large[\underbrace{t_{\text{in/out}}}_{\text{task token}}
 
 $$\large{\mathcal{L} = \mathcal{L}_{\text{hm}} + \lambda\mathcal{L}_{\text{in/out}}}$$
 
-* $\mathcal{L}_{hm}$ is pixel-wise binary cross entropy loss and $\mathcal{L}_{in/out}$ binary cross entropy loss for the $in/out$ prediction task weighted by $λ ∈\mathbb{R}$. 
+* $$\mathcal{L}_{hm}$$ is pixel-wise binary cross entropy loss and $$\mathcal{L}_{in/out}$$ binary cross entropy loss for the $in/out$ prediction task weighted by $λ ∈\mathbb{R}$. 
 * The supervisory signal is an $H_{out}×W_{out}$ heatmap constructed by placing a $2D$ Gaussian distribution with $σ = 3$ around each ground truth $(x, y)$ gaze annotation.
 * The backbone F is frozen during training. Our model with a ViT-B backbone has $∼2.8M$ learnable parameters—significantly fewer than all prior works.
 
 ## Results
-![Table 1: Gaze target estimation results on GazeFollow and VideoAttentionTarget. report the number of learnable parameters for each model, and if auxiliary models are used for inputs: I is image, D is depth, and P is pose, O is objects, and E is eyes.](/assets/images/gazelle/table1.png "Table 1. Gaze target estimation results on GazeFollow and VideoAttentionTarget. report the number of learnable parameters for each model, and if auxiliary models are used for inputs: I is image, D is depth, and P is pose, O is objects, and E is eyes.")
+![Table 1: Gaze target estimation results on GazeFollow and VideoAttentionTarget. report the number of learnable parameters for each model, and if auxiliary models are used for inputs: I is image, D is depth, and P is pose, O is objects, and E is eyes.](/assets/images/gazelle/table1.webp "Table 1. Gaze target estimation results on GazeFollow and VideoAttentionTarget. report the number of learnable parameters for each model, and if auxiliary models are used for inputs: I is image, D is depth, and P is pose, O is objects, and E is eyes."){: width="1672" height="970" loading="lazy"}
 
-![Table 2: Gaze target estimation results on ChildPlay.](/assets/images/gazelle/table2.png "Table 2. Gaze target estimation results on ChildPlay.")
+![Table 2: Gaze target estimation results on ChildPlay.](/assets/images/gazelle/table2.webp "Table 2. Gaze target estimation results on ChildPlay."){: width="591" height="230" loading="lazy"}
 
-![Figure 4: Visual results of proposed method](/assets/images/gazelle/image4.png "Figure 4. Visual results of proposed method")
+![Figure 4: Visual results of proposed method](/assets/images/gazelle/image4.webp "Figure 4. Visual results of proposed method"){: width="2014" height="658" loading="lazy"}
 
 ## Ablation Studies - 
 
 
-![Figure 5: Showing the effect of injecting head information earlier and later](/assets/images/gazelle/image5.png "Figure 5. Showing the effect of injecting head information earlier and later")
+![Figure 5: Showing the effect of injecting head information earlier and later](/assets/images/gazelle/image5.webp "Figure 5. Showing the effect of injecting head information earlier and later"){: width="812" height="534" loading="lazy"}
 
-![Table 3: Shows the design choices across 3 axes: (1) early vs. late head integration, (2) convolutional vs. transformer decoder, and (3) using a head & scene branch (H+S) vs. a scene branch alone (S). Row a is the setting most similar to prior work. Conversely, Author's develop our final Gaze-LLE design from row f.](/assets/images/gazelle/table3.png "Table 3. Shows the design choices across 3 axes: (1) early vs. late head integration, (2) convolutional vs. transformer decoder, and (3) using a head & scene branch (H+S) vs. a scene branch alone (S). Row a is the setting most similar to prior work. Conversely, Author's develop our final Gaze-LLE design from row f.")
+![Table 3: Shows the design choices across 3 axes: (1) early vs. late head integration, (2) convolutional vs. transformer decoder, and (3) using a head & scene branch (H+S) vs. a scene branch alone (S). Row a is the setting most similar to prior work. Conversely, Author's develop our final Gaze-LLE design from row f.](/assets/images/gazelle/table3.webp "Table 3. Shows the design choices across 3 axes: (1) early vs. late head integration, (2) convolutional vs. transformer decoder, and (3) using a head & scene branch (H+S) vs. a scene branch alone (S). Row a is the setting most similar to prior work. Conversely, Author's develop our final Gaze-LLE design from row f."){: width="1194" height="504" loading="lazy"}
 ### Where should inject the head position?
 
 - The head position is crucial for determining gaze.
@@ -117,7 +118,7 @@ $$\large{\mathcal{L} = \mathcal{L}_{\text{hm}} + \lambda\mathcal{L}_{\text{in/ou
 Using DINOv2 directly to prior work does not lead to good results, as we can see in the table below.
   
 
-![Table 4: Author replaced the scene encoder in 3 existing open source methods with the DINOv2 ViT-B backbone and evaluate on GazeFollow.](/assets/images/gazelle/table4.png "Table 4.Author replaced the scene encoder in 3 existing open source methods with the DINOv2 ViT-B backbone and evaluate on GazeFollow.")
+![Table 4: Author replaced the scene encoder in 3 existing open source methods with the DINOv2 ViT-B backbone and evaluate on GazeFollow.](/assets/images/gazelle/table4.webp "Table 4.Author replaced the scene encoder in 3 existing open source methods with the DINOv2 ViT-B backbone and evaluate on GazeFollow."){: width="1190" height="436" loading="lazy"}
 
 ## Conclusion 
 

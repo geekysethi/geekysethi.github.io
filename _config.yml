@@ -59,6 +59,9 @@ exclude:
   - vendor/ruby/
   - "*.gemspec"
   - README.md
+  - CLAUDE.md
+  - package.json
+  - scripts/
   - LICENSE
   - CHANGELOG.md
   - .gitignore

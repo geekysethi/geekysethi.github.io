@@ -11,13 +11,13 @@
   --paper-3:  oklch(0.935 0.012 84);
   --ink:      oklch(0.235 0.014 64);
   --ink-2:    oklch(0.445 0.012 64);
-  --ink-3:    oklch(0.605 0.010 66);
+  --ink-3:    oklch(0.530 0.010 66);
   --line:     oklch(0.875 0.010 84);
   --line-2:   oklch(0.815 0.012 84);
 
   /* Accent — terracotta by default; Tweaks can override --accent with any color
      and the deep/tint derivations follow automatically. */
-  --accent:      oklch(0.565 0.135 44);
+  --accent:      oklch(0.545 0.135 44);
   --accent-deep: color-mix(in oklab, var(--accent), black 16%);
   --accent-tint: color-mix(in oklab, var(--accent) 13%, transparent);
 
@@ -43,7 +43,7 @@
   --paper-3: oklch(0.934 0.011 240);
   --ink:     oklch(0.235 0.012 250);
   --ink-2:   oklch(0.445 0.011 250);
-  --ink-3:   oklch(0.605 0.009 250);
+  --ink-3:   oklch(0.530 0.009 250);
   --line:    oklch(0.875 0.009 240);
   --line-2:  oklch(0.815 0.011 240);
 }
@@ -53,7 +53,7 @@
   --paper-3: oklch(0.930 0 0);
   --ink:     oklch(0.225 0 0);
   --ink-2:   oklch(0.440 0 0);
-  --ink-3:   oklch(0.600 0 0);
+  --ink-3:   oklch(0.530 0 0);
   --line:    oklch(0.872 0 0);
   --line-2:  oklch(0.810 0 0);
 }
@@ -112,13 +112,11 @@ img { display: block; max-width: 100%; }
 }
 .topbar-inner {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   height: 88px;
 }
 .brand {
-  position: relative;
-  top: 0.5rem;
   font-family: var(--serif);
   font-weight: 500;
   font-size: 1.55rem;
@@ -454,16 +452,16 @@ img { display: block; max-width: 100%; }
    Inner pages — blog index, articles, projects (editorial aesthetic)
    ========================================================================== */
 
-/* Page shell: clears the sticky topbar and frames the standalone footer */
-.page { padding-top: clamp(6rem, 12vw, 11rem); }
-.page > .section:first-child { padding-top: clamp(6rem, 12vw, 11rem); }
+/* Page shell: the sticky topbar is in flow, so this is only breathing room */
+.page { padding-top: clamp(3rem, 7vw, 6rem); }
+.page > .section:first-child { padding-top: 0; }
 
 /* Standalone footer (inner pages) */
 .site-foot { background: var(--paper-2); border-top: 1px solid var(--line); margin-top: var(--section-pad); }
 .site-foot .foot { margin-top: 0; border-top: 0; }
 
 /* ----- Article ---------------------------------------------------------- */
-.post.wrap { max-width: 760px; padding-top: clamp(6rem, 12vw, 11rem); padding-bottom: var(--section-pad); }
+.post.wrap { max-width: 760px; padding-bottom: var(--section-pad); }
 
 .post-back {
   display: inline-flex;
@@ -582,6 +580,7 @@ img { display: block; max-width: 100%; }
 /* ----- Responsive ------------------------------------------------------- */
 @media (max-width: 880px) {
   .hero-grid { grid-template-columns: 1fr; gap: 2.6rem; align-items: start; }
+  .hero-left { order: -1; padding-top: 0; }
   .plate { max-width: 360px; }
   .work-row { grid-template-columns: 2.6rem 1fr 2rem; }
   .work-tags { margin-top: 0.1rem; }

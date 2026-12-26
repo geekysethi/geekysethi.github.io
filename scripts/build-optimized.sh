@@ -7,14 +7,6 @@ echo "🚀 Starting optimized Jekyll build..."
 echo "🧹 Cleaning previous builds..."
 bundle exec jekyll clean
 
-# Run image optimization
-echo "📸 Optimizing images..."
-if [ -f "scripts/optimize-images.sh" ]; then
-    ./scripts/optimize-images.sh
-else
-    echo "⚠️  Image optimization script not found"
-fi
-
 # Build with optimizations
 echo "🔨 Building Jekyll site with optimizations..."
 JEKYLL_ENV=production bundle exec jekyll build --profile --trace
